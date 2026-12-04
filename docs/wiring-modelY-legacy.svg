@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" font-family="Microsoft YaHei, Segoe UI, sans-serif">
+  <rect width="1800" height="1200" fill="#f6f7f9"/>
+
+  <text x="60" y="60" font-size="33" font-weight="700" fill="#12161c">特斯拉 Model Y 老款（X179）· 微雪 ESP32-S3-CAN-2CH 接线图</text>
+  <text x="60" y="94" font-size="15" fill="#5b6472">车身接 CAN_2，底盘接 CAN_1。接反不会烧板子，但两路功能会全哑 —— 按图接，五分钟搞定。</text>
+
+  <!-- ============ 车端 ============ -->
+  <rect x="60" y="140" width="320" height="620" rx="14" fill="#ffffff" stroke="#d8dee7"/>
+  <text x="84" y="176" font-size="16" font-weight="700" fill="#12161c">车端 · X179 连接器</text>
+  <text x="84" y="198" font-size="12" fill="#77808f">1849225-02-A（蓝色）· 端子 8100-3623</text>
+
+  <rect x="84" y="212" width="272" height="470" rx="12" fill="#f2f4f8" stroke="#b9c4d4"/>
+
+  <text x="100" y="240" font-size="12" font-weight="700" fill="#8a6100">车身域 VH（= 固件 Body）</text>
+  <rect x="100" y="252" width="240" height="46" rx="8" fill="#fff" stroke="#d9a441"/>
+  <text x="112" y="272" font-size="13" font-weight="700" fill="#12161c">Cav 9</text>
+  <text x="172" y="272" font-size="12" fill="#3b4453">BN/WH 棕/白 → CANH</text>
+  <text x="112" y="290" font-size="11" fill="#77808f">车身 CAN 高</text>
+
+  <rect x="100" y="306" width="240" height="46" rx="8" fill="#fff" stroke="#d9a441"/>
+  <text x="112" y="326" font-size="13" font-weight="700" fill="#12161c">Cav 10</text>
+  <text x="172" y="326" font-size="12" fill="#3b4453">BN 棕 → CANL</text>
+  <text x="112" y="344" font-size="11" fill="#77808f">车身 CAN 低</text>
+
+  <text x="100" y="392" font-size="12" font-weight="700" fill="#1c4f80">底盘域 CH（= 固件 Chassis）</text>
+  <rect x="100" y="404" width="240" height="46" rx="8" fill="#fff" stroke="#6f9fd0"/>
+  <text x="112" y="424" font-size="13" font-weight="700" fill="#12161c">Cav 13</text>
+  <text x="172" y="424" font-size="12" fill="#3b4453">DKGN/WH 深绿/白 → CANH</text>
+  <text x="112" y="442" font-size="11" fill="#77808f">底盘 CAN 高</text>
+
+  <rect x="100" y="458" width="240" height="46" rx="8" fill="#fff" stroke="#6f9fd0"/>
+  <text x="112" y="478" font-size="13" font-weight="700" fill="#12161c">Cav 14</text>
+  <text x="172" y="478" font-size="12" fill="#3b4453">GN 绿 → CANL</text>
+  <text x="112" y="496" font-size="11" fill="#77808f">底盘 CAN 低</text>
+
+  <rect x="100" y="520" width="240" height="42" rx="8" fill="#fdecea" stroke="#e0a3a0"/>
+  <text x="112" y="546" font-size="12" fill="#a33327">Cav 20 是地线，一根都不能接</text>
+
+  <rect x="100" y="572" width="240" height="42" rx="8" fill="#f4f6f9" stroke="#cfd6e0"/>
+  <text x="112" y="598" font-size="12" fill="#5b6472">Cav 2 / 3（Party）本配置不用</text>
+
+  <text x="100" y="648" font-size="11" fill="#77808f">取线只取 4 根：9、10、13、14</text>
+  <text x="100" y="668" font-size="11" fill="#77808f">压接后用万用表通断档复核</text>
+
+  <!-- ============ 线束 ============ -->
+  <g stroke-linecap="round">
+    <!-- 车身 CANH: Cav9 -> CAN_2 CANH -->
+    <path d="M340 275 H700 V425 H780" fill="none" stroke="#d98324" stroke-width="4"/>
+    <!-- 车身 CANL: Cav10 -> CAN_2 CANL -->
+    <path d="M340 329 H672 V475 H780" fill="none" stroke="#d98324" stroke-width="4" stroke-dasharray="11 7"/>
+    <!-- 底盘 CANH: Cav13 -> CAN_1 CANH -->
+    <path d="M340 427 H644 V240 H780" fill="none" stroke="#2f6fb0" stroke-width="4"/>
+    <!-- 底盘 CANL: Cav14 -> CAN_1 CANL -->
+    <path d="M340 481 H616 V290 H780" fill="none" stroke="#2f6fb0" stroke-width="4" stroke-dasharray="11 7"/>
+  </g>
+
+  <rect x="404" y="256" width="74" height="20" rx="4" fill="#fdf1e3" stroke="#e3b57f"/>
+  <text x="410" y="271" font-size="11" fill="#8a6100">车身 CANH</text>
+  <rect x="404" y="336" width="74" height="20" rx="4" fill="#fdf1e3" stroke="#e3b57f"/>
+  <text x="410" y="351" font-size="11" fill="#8a6100">车身 CANL</text>
+  <rect x="406" y="408" width="74" height="20" rx="4" fill="#e7f0fa" stroke="#9dbfe0"/>
+  <text x="412" y="423" font-size="11" fill="#1c4f80">底盘 CANH</text>
+  <rect x="406" y="488" width="74" height="20" rx="4" fill="#e7f0fa" stroke="#9dbfe0"/>
+  <text x="412" y="503" font-size="11" fill="#1c4f80">底盘 CANL</text>
+
+  <text x="470" y="600" font-size="12" fill="#77808f">实线 = CANH　虚线 = CANL</text>
+  <text x="470" y="622" font-size="12" fill="#77808f">两根线交叉是正常的，不要因为交叉去换脚位</text>
+
+  <!-- ============ 板子 ============ -->
+  <rect x="780" y="140" width="340" height="620" rx="14" fill="#ffffff" stroke="#d8dee7"/>
+  <text x="804" y="176" font-size="16" font-weight="700" fill="#12161c">微雪 ESP32-S3-CAN-2CH</text>
+  <text x="804" y="198" font-size="12" fill="#77808f">CAN_1 = S3 内置 TWAI　CAN_2 = XL2515（SPI）</text>
+
+  <rect x="804" y="212" width="292" height="130" rx="10" fill="#eef4fb" stroke="#6f9fd0" stroke-width="2"/>
+  <text x="818" y="238" font-size="13" font-weight="700" fill="#12161c">CAN_1 端子　CANH_0 / CANL_0</text>
+  <text x="818" y="262" font-size="13" font-weight="700" fill="#1c4f80">固件 CAN B ＝ 底盘（Chassis）</text>
+  <text x="818" y="286" font-size="11" fill="#5b6472">TWAI · TX GPIO15 / RX GPIO16</text>
+  <text x="818" y="306" font-size="11" fill="#5b6472">端子丝印 CANH / CANL 对应接入</text>
+  <text x="818" y="328" font-size="11" fill="#a33327">H3 跳线控制此口 120R，保持断开</text>
+
+  <rect x="804" y="392" width="292" height="150" rx="10" fill="#fdf4e8" stroke="#d9a441" stroke-width="2"/>
+  <text x="818" y="418" font-size="13" font-weight="700" fill="#12161c">CAN_2 端子　CANH_1 / CANL_1</text>
+  <text x="818" y="442" font-size="13" font-weight="700" fill="#8a6100">固件 CAN A ＝ 车身（Body）</text>
+  <text x="818" y="466" font-size="11" fill="#5b6472">XL2515 · CS17 / INT18 / SCLK21</text>
+  <text x="818" y="486" font-size="11" fill="#5b6472">MOSI41 / MISO42 · 晶振 16MHz</text>
+  <text x="818" y="510" font-size="11" fill="#5b6472">端子丝印 CANH / CANL 对应接入</text>
+  <text x="818" y="532" font-size="11" fill="#a33327">H4 跳线控制此口 120R，保持断开</text>
+
+  <rect x="804" y="566" width="292" height="80" rx="10" fill="#f4f6f9" stroke="#cfd6e0"/>
+  <text x="818" y="592" font-size="12" font-weight="700" fill="#12161c">电源：DC 7–36V 或 Type-C 5V</text>
+  <text x="818" y="614" font-size="11" fill="#5b6472">USB 只供电也可以，但刷机要插 Type-C</text>
+  <text x="818" y="634" font-size="11" fill="#5b6472">CAN 侧是隔离域，别把车身地引进来</text>
+
+  <text x="804" y="700" font-size="11" fill="#77808f">板上丝印 CAN_1 就是 TWAI，CAN_2 就是 XL2515</text>
+  <text x="804" y="722" font-size="11" fill="#77808f">不要按“CAN_1 接车身”的习惯接，会全哑</text>
+
+  <!-- ============ 右栏 ============ -->
+  <rect x="1160" y="140" width="580" height="196" rx="14" fill="#ffffff" stroke="#d8dee7"/>
+  <text x="1184" y="174" font-size="16" font-weight="700" fill="#12161c">后台必须选这三项</text>
+  <rect x="1184" y="190" width="250" height="52" rx="8" fill="#f7f9fc" stroke="#d5dde8"/>
+  <text x="1196" y="212" font-size="11" fill="#77808f">车型</text>
+  <text x="1196" y="232" font-size="14" font-weight="700" fill="#12161c">Model Y Legacy</text>
+  <rect x="1446" y="190" width="270" height="52" rx="8" fill="#f7f9fc" stroke="#d5dde8"/>
+  <text x="1458" y="212" font-size="11" fill="#77808f">拓扑</text>
+  <text x="1458" y="232" font-size="14" font-weight="700" fill="#12161c">车身 + 底盘（Body + Chassis）</text>
+  <rect x="1184" y="254" width="250" height="52" rx="8" fill="#f7f9fc" stroke="#d5dde8"/>
+  <text x="1196" y="276" font-size="11" fill="#77808f">转向信号</text>
+  <text x="1196" y="296" font-size="14" font-weight="700" fill="#12161c">带拨杆（STALK）</text>
+  <text x="1458" y="284" font-size="11" fill="#a33327">三项任一选错，症状和接反一模一样</text>
+  <text x="1458" y="302" font-size="11" fill="#a33327">先查这三项，再拆线</text>
+
+  <rect x="1160" y="352" width="580" height="212" rx="14" fill="#ffffff" stroke="#d8dee7"/>
+  <text x="1184" y="386" font-size="16" font-weight="700" fill="#12161c">上电后三步自检</text>
+  <text x="1184" y="416" font-size="13" fill="#3b4453">1　GET /api/profile/status</text>
+  <text x="1216" y="438" font-size="12" fill="#5b6472">应看到 canA = BODY，canB = CHASSIS</text>
+  <text x="1184" y="470" font-size="13" fill="#3b4453">2　GET /api/system/stats</text>
+  <text x="1216" y="492" font-size="12" fill="#5b6472">mcpTrafficSeen 与 twaiTrafficSeen 都应为 true</text>
+  <text x="1184" y="524" font-size="13" fill="#3b4453">3　GET /api/lighting/stats</text>
+  <text x="1216" y="546" font-size="12" fill="#5b6472">bus 应显示 “CAN A”（车身 = CAN_2）</text>
+
+  <rect x="1160" y="580" width="580" height="180" rx="14" fill="#ffffff" stroke="#d8dee7"/>
+  <text x="1184" y="614" font-size="16" font-weight="700" fill="#12161c">接反了长什么样</text>
+  <text x="1184" y="644" font-size="13" fill="#3b4453">· mcpTrafficSeen = true，twaiTrafficSeen = false</text>
+  <text x="1184" y="668" font-size="13" fill="#3b4453">· 两路帧率一高一低，但 NAG / 转向灯都不工作</text>
+  <text x="1184" y="692" font-size="13" fill="#3b4453">· 掰拨杆没反应，照明面板 running 永远 false</text>
+  <text x="1184" y="722" font-size="12" fill="#a33327">处理：断电，把 CAN_1 与 CAN_2 两个端子对调即可</text>
+  <text x="1184" y="744" font-size="12" fill="#5b6472">别改代码，别改配置，硬件对调是最快的</text>
+
+  <!-- ============ 底部提醒 ============ -->
+  <rect x="60" y="786" width="1680" height="330" rx="14" fill="#ffffff" stroke="#d8dee7"/>
+  <text x="88" y="824" font-size="19" font-weight="700" fill="#12161c">五条硬规则</text>
+
+  <text x="88" y="858" font-size="14" font-weight="700" fill="#a33327">1　只取 4 根线，Cav 20 绝对不接</text>
+  <text x="88" y="880" font-size="13" fill="#3b4453">只取 9、10（车身）和 13、14（底盘）。Cav 20 是车身地，接进来会破坏隔离。</text>
+
+  <text x="88" y="914" font-size="14" font-weight="700" fill="#a33327">2　CANH 对 CANH，CANL 对 CANL</text>
+  <text x="88" y="936" font-size="13" fill="#3b4453">接反不烧板子，只是 RX 计数不动。断电换回来就行，不用怕。</text>
+
+  <text x="88" y="970" font-size="14" font-weight="700" fill="#a33327">3　H3 / H4 的 120R 跳线保持断开</text>
+  <text x="88" y="992" font-size="13" fill="#3b4453">只有板子挂在总线物理末端时才接通一个。中间节点接上会把总线拉死。</text>
+
+  <text x="88" y="1026" font-size="14" font-weight="700" fill="#a33327">4　不要带电插拔 X179</text>
+  <text x="88" y="1048" font-size="13" fill="#3b4453">先断整车电源再动插头，避免瞬时浪涌打到收发器。</text>
+
+  <text x="88" y="1082" font-size="14" font-weight="700" fill="#a33327">5　这台车是 500 kbps</text>
+  <text x="88" y="1104" font-size="13" fill="#3b4453">示波器量位宽应为 2 µs。波特率不对的表现是满屏错误帧、RX 不动。</text>
+
+  <line x1="900" y1="838" x2="900" y2="1090" stroke="#e6eaef"/>
+
+  <text x="928" y="866" font-size="14" font-weight="700" fill="#12161c">对应固件</text>
+  <text x="928" y="890" font-size="13" fill="#3b4453">T2CAN v3.30.3（微雪适配 + 灯光模块）</text>
+  <text x="928" y="912" font-size="13" fill="#3b4453">app 1,602,064 字节 · 写入 0x50000</text>
+  <text x="928" y="934" font-size="13" fill="#3b4453">SHA-256 2f497cb8…63b5b639</text>
+
+  <text x="928" y="972" font-size="14" font-weight="700" fill="#12161c">端子压接</text>
+  <text x="928" y="996" font-size="13" fill="#3b4453">SUMITOMO 8100-3623（0.64×0.64）</text>
+  <text x="928" y="1018" font-size="13" fill="#3b4453">配 0.35 mm² / AWG22 线，别用粗线</text>
+
+  <text x="928" y="1056" font-size="14" font-weight="700" fill="#12161c">X179 命名对照</text>
+  <text x="928" y="1080" font-size="13" fill="#3b4453">Party = Cav 2/3　VH = Cav 9/10　CH = Cav 13/14</text>
+
+  <text x="60" y="1160" font-size="12" fill="#8b95a3">图对应：Model Y 老款 · X179 · 微雪 ESP32-S3-CAN-2CH · 2026-12-04</text>
+</svg>

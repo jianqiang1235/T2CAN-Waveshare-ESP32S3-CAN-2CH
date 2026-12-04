@@ -1,0 +1,10 @@
+build/
+*.bin
+*.elf
+*.map
+*.hex
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
