@@ -7,6 +7,8 @@
 
 基于 [`06066060606060/t2can-universal-unlock`](https://github.com/06066060606060/t2can-universal-unlock) v3.30.3（GPL-3.0）移植到**微雪 Waveshare ESP32-S3-CAN-2CH** 双路 CAN 板，并合入上游 `prerealease` 分支的灯光控制模块与新版控制台页面。
 
+**预编译固件**：[Releases · v3.30.3](https://github.com/jianqiang1235/T2CAN-Waveshare-ESP32S3-CAN-2CH/releases/tag/v3.30.3) —— 含整片镜像（`0x0`）和应用镜像（`0x50000`），附 SHA-256 / MD5 与中文刷机说明。不想自己编译的，直接下那个。
+
 ---
 
 ## 1. 硬件
