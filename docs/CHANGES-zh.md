@@ -137,7 +137,7 @@ python tools/pack_index_html.py
 
 | 问题 | 现状 | 说明 |
 |---|---|---|
-| XL2515 接收溢出 | 264 万帧中 1293 次（0.054%），全在 RXB0 | 上游未开 rollover，可改 `MCP2515::setRxMode` 相关配置一行解决，本轮未动 |
+| XL2515 接收溢出 | 实车 264 万帧共记录 1293 次，全在 RXB0 | 明细：`arduino-mcp2515` 的 `reset()` 已经写了 `RXB0CTRL_BUKT`，rollover 本来是开的，所以不是"少配一位"。真实原因是纯轮询 + 两格缓冲：1 Hz 状态检查里读 EFLG、计数、`clearRXnOVR()`，因此这 1293 是"每秒检到一次"，不等于丢失帧数。要压到 0 需接 INT（GPIO18）做中断驱动的大缓冲队列，属结构性改动，本轮未动 |
 | 灯光总线归属 | 查表决定，非流量探测 | `lightingBodyBus()` 依据车型 + 拓扑返回固定值；接反不会自动纠正，需人工对调端子 |
 | Highland 无拨杆 | `stalkSupported=false` | AP 强制远光、远近光频闪、后雾灯频闪在 Model 3 Highland 上会被 409 拒绝 |
 | 灯光实际灯效 | 未验证 | 需要车身总线有帧或第二节点灌帧才能测 |
