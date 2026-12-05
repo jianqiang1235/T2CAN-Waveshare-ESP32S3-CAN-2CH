@@ -29,22 +29,26 @@
 
 这是最容易接错的地方：
 
-| 板上丝印 | 芯片 | 固件里的名字 | 接什么 |
-|---|---|---|---|
-| CAN_1 端子（CANH_0 / CANL_0） | ESP32-S3 TWAI | **CAN B** | 底盘 CH |
-| CAN_2 端子（CANH_1 / CANL_1） | XL2515（SPI） | **CAN A** | 车身 VH / Party |
+| 板上丝印 | 芯片 | 固件里的名字 | Body + Chassis 拓扑（profile 2/3/4/5） | Party + VH 拓扑（profile 1/6） |
+|---|---|---|---|---|
+| CAN_1 端子（CANH_0 / CANL_0） | ESP32-S3 TWAI | **CAN B** | 底盘 Chassis | 车身 VH |
+| CAN_2 端子（CANH_1 / CANL_1） | XL2515（SPI） | **CAN A** | 车身 Body | 车身 Party |
 
-`CAN A` 在固件里始终是"车身/Party"那一路，`CAN B` 是"底盘/VH"那一路。拓扑由车型配置决定，见第 4 节。
+`CAN A` 固定承载 Body / Party（车身）那一路，`CAN B` 在 Body + Chassis 拓扑下承载 Chassis（底盘），在 Model Y L 的 Party + VH 拓扑下承载 VH（车身）。VH = Vehicle、CH = Chassis，两者是**角色名而非固定通道**，按 profile 查表分配，接反了固件不会自动纠正。拓扑见第 4 节。
 
 ## 3. 接线（特斯拉 X179）
 
-| 引脚 | 线色 | 用途 | 接到 |
-|---|---|---|---|
-| Cav 9 | BN/WH 棕/白 | 车身 CANH | CAN_2 · CANH_1 |
-| Cav 10 | BN 棕 | 车身 CANL | CAN_2 · CANL_1 |
-| Cav 13 | DKGN/WH 深绿/白 | 底盘 CANH | CAN_1 · CANH_0 |
-| Cav 14 | GN 绿 | 底盘 CANL | CAN_1 · CANL_0 |
-| Cav 20 | — | 车身地 | **不接**（会破坏隔离） |
+> 下表按 **Body + Chassis** 拓扑（profile 2/3/4/5）编排。若车辆是 Model Y L（profile 1，Party + VH），Cav 9/10 这对车身 VH 线要改接 **CAN_1 · CANH_0 / CANL_0**——固件在 YL profile 下是从 CAN B 读 VH 的，照下表接会一路收不到帧。
+
+| 引脚 | 线色 | 用途 | 接到 | 固件通道 |
+|---|---|---|---|---|
+| Cav 9 | BN/WH 棕/白 | 车身 CANH（VH H） | CAN_2 · CANH_1 | CAN A |
+| Cav 10 | BN 棕 | 车身 CANL（VH L） | CAN_2 · CANL_1 | CAN A |
+| Cav 13 | DKGN/WH 深绿/白 | 底盘 CANH（CH H） | CAN_1 · CANH_0 | CAN B |
+| Cav 14 | GN 绿 | 底盘 CANL（CH L） | CAN_1 · CANL_0 | CAN B |
+| Cav 20 | — | 车身地 | **不接**（会破坏隔离） | — |
+
+> 辨认规律：带白条纹的是 H，纯色的是 L；棕白/棕 = 车身 VH，深绿白/绿 = 底盘 CH。
 
 - 只取 4 根线，其余脚悬空
 - 端子 SUMITOMO 8100-3623（0.64×0.64），配 0.35 mm² / AWG22 线；连接器本体 1849225-02-A（蓝色）

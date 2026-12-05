@@ -18,7 +18,7 @@
  */
 #pragma once
 
-// ═══ CAN B / ESP32-S3 TWAI（接 VH 总线）═══
+// ═══ CAN B / ESP32-S3 TWAI（Body+Chassis 拓扑=CH 底盘；Model YL=Party+VH 的 VH；板端 CAN_1）═══
 #define CAN_TX 15
 #define CAN_RX 16
 
@@ -27,7 +27,7 @@
 #define SPI_MOSI 41
 #define SPI_MISO 42
 
-// ═══ CAN A / XL2515（接 Body/Party 总线）═══
+// ═══ CAN A / XL2515（Body 或 Party 车身总线；板端 CAN_2 / CANH_1·CANL_1）═══
 #define MCP2515_CS 17
 #define MCP2515_SCLK SPI_SCLK
 #define MCP2515_MOSI SPI_MOSI
